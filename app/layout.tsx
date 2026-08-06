@@ -8,6 +8,7 @@ const defaultUrl = process.env.VERCEL_URL
   : "http://localhost:3000";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://bucket-listers-liart.vercel.app/"),
   title: "Bucket Listers",
   description:
     "Meet people who share the experiences on your bucket list.",
