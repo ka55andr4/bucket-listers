@@ -1,43 +1,88 @@
+import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
-import { createClient } from "@/lib/supabase/server";
-import { InfoIcon } from "lucide-react";
-import { FetchDataSteps } from "@/components/tutorial/fetch-data-steps";
-import { Suspense } from "react";
+export const instant = false;
 
-async function UserDetails() {
+export default async function ProtectedPage() {
   const supabase = await createClient();
-  const { data, error } = await supabase.auth.getClaims();
 
-  if (error || !data?.claims) {
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+
+  if (userError || !user) {
     redirect("/auth/login");
   }
 
-  return JSON.stringify(data.claims, null, 2);
-}
+  const { data: profile, error: profileError } =
+    await supabase
+      .from("profiles")
+      .select("username, city, bio, avatar_url")
+      .eq("id", user.id)
+      .maybeSingle();
 
-export default function ProtectedPage() {
+  if (profileError) {
+    throw new Error(profileError.message);
+  }
+
+  if (!profile) {
+    redirect("/onboarding");
+  }
+
+  const { count: bucketItemCount } = await supabase
+    .from("user_bucket_items")
+    .select("*", {
+      count: "exact",
+      head: true,
+    })
+    .eq("user_id", user.id);
+
   return (
-    <div className="flex-1 w-full flex flex-col gap-12">
-      <div className="w-full">
-        <div className="bg-accent text-sm p-3 px-5 rounded-md text-foreground flex gap-3 items-center">
-          <InfoIcon size="16" strokeWidth={2} />
-          This is a protected page that you can only see as an authenticated
-          user
+    <section className="w-full">
+      <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-7 sm:p-10">
+        <p className="font-bold uppercase tracking-[0.2em] text-[#a855f7]">
+          Profile complete
+        </p>
+
+        <div className="mt-7 flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div
+            className="h-32 w-32 shrink-0 rounded-3xl border border-white/15 bg-white/10 bg-cover bg-center"
+            style={{
+              backgroundImage: `url("${profile.avatar_url}")`,
+            }}
+          />
+
+          <div>
+            <h1 className="text-4xl font-black">
+              @{profile.username}
+            </h1>
+
+            <p className="mt-2 font-semibold text-[#3b82f6]">
+              {profile.city}
+            </p>
+
+            <p className="mt-4 max-w-xl text-white/60">
+              {profile.bio || "No bio added yet."}
+            </p>
+
+            <p className="mt-4 font-bold text-[#facc15]">
+              {bucketItemCount ?? 0} bucket-list goals
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-[#a855f7]/30 bg-[#a855f7]/10 p-5">
+          <h2 className="font-black">
+            Your profile is ready.
+          </h2>
+
+          <p className="mt-2 text-sm text-white/55">
+            The Explore page will be built next so you can view
+            other profiles and send hearts or passes.
+          </p>
         </div>
       </div>
-      <div className="flex flex-col gap-2 items-start">
-        <h2 className="font-bold text-2xl mb-4">Your user details</h2>
-        <pre className="text-xs font-mono p-3 rounded border max-h-32 overflow-auto">
-          <Suspense>
-            <UserDetails />
-          </Suspense>
-        </pre>
-      </div>
-      <div>
-        <h2 className="font-bold text-2xl mb-4">Next steps</h2>
-        <FetchDataSteps />
-      </div>
-    </div>
+    </section>
   );
 }
