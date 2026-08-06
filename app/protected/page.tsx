@@ -42,20 +42,33 @@ export default async function ProtectedPage() {
   return (
     <section className="w-full">
       <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-7 sm:p-10">
-        <p className="font-bold uppercase tracking-[0.2em] text-[#a855f7]">
-          Profile complete
-        </p>
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <p className="font-bold uppercase tracking-[0.2em] text-[#a855f7]">
+            Your profile
+          </p>
+
+          <Link
+            href="/protected/edit-profile"
+            className="w-fit rounded-full border border-white/15 bg-white/5 px-5 py-2 text-sm font-black text-white/70 transition hover:border-[#a855f7]/50 hover:bg-[#a855f7]/10 hover:text-white"
+          >
+            Edit profile
+          </Link>
+        </div>
 
         <div className="mt-7 flex flex-col gap-6 sm:flex-row sm:items-center">
           <div
             className="h-32 w-32 shrink-0 rounded-3xl border border-white/15 bg-white/10 bg-cover bg-center"
             style={{
-              backgroundImage: `url("${profile.avatar_url}")`,
+              backgroundImage: profile.avatar_url
+                ? `url("${profile.avatar_url}")`
+                : undefined,
             }}
           />
 
-          <div>
-            <h1 className="text-4xl font-black">@{profile.username}</h1>
+          <div className="min-w-0">
+            <h1 className="break-words text-4xl font-black sm:text-5xl">
+              @{profile.username}
+            </h1>
 
             <p className="mt-2 font-semibold text-[#3b82f6]">
               {profile.city}
@@ -77,8 +90,8 @@ export default async function ProtectedPage() {
           </h2>
 
           <p className="mt-2 text-sm text-white/55">
-            Explore people who share your goals or continue a conversation with
-            one of your matches.
+            Explore people who share your goals or continue a
+            conversation with one of your matches.
           </p>
 
           <div className="mt-5 flex flex-wrap gap-3">
