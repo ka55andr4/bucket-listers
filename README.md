@@ -1,109 +1,166 @@
-<a href="https://demo-nextjs-with-supabase.vercel.app/">
-  <img alt="Next.js and Supabase Starter Kit - the fastest way to build apps with Next.js and Supabase" src="https://demo-nextjs-with-supabase.vercel.app/opengraph-image.png">
-  <h1 align="center">Next.js and Supabase Starter Kit</h1>
-</a>
+# Bucket Listers
 
-<p align="center">
- The fastest way to build apps with Next.js and Supabase
-</p>
+Bucket Listers is a full-stack social web application that helps people find others who share the same bucket-list goals.
 
-<p align="center">
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#demo"><strong>Demo</strong></a> ·
-  <a href="#deploy-to-vercel"><strong>Deploy to Vercel</strong></a> ·
-  <a href="#clone-and-run-locally"><strong>Clone and run locally</strong></a> ·
-  <a href="#feedback-and-issues"><strong>Feedback and issues</strong></a>
-  <a href="#more-supabase-examples"><strong>More Examples</strong></a>
-</p>
-<br/>
+Users create a profile, select experiences they want to complete, explore other profiles, and see which goals they have in common. When two users heart each other, they match and can communicate through real-time chat.
+
+## Live Demo
+
+[Visit Bucket Listers](https://bucket-listers-liart.vercel.app/)
 
 ## Features
 
-- Works across the entire [Next.js](https://nextjs.org) stack
-  - App Router
-  - Pages Router
-  - Proxy
-  - Client
-  - Server
-  - It just works!
-- supabase-ssr. A package to configure Supabase Auth to use cookies
-- Password-based authentication block installed via the [Supabase UI Library](https://supabase.com/ui/docs/nextjs/password-based-auth)
-- Styling with [Tailwind CSS](https://tailwindcss.com)
-- Components with [shadcn/ui](https://ui.shadcn.com/)
-- Optional deployment with [Supabase Vercel Integration and Vercel deploy](#deploy-your-own)
-  - Environment variables automatically assigned to Vercel project
 
-## Demo
+- Email and password authentication
+- Secure account sessions
+- Custom user profiles
+- Profile-picture uploads
+- Editable username, city, and bio
+- Categorized bucket-list selection
+- Profile discovery system
+- Shared-goal comparisons
+- Heart and pass functionality
+- Automatic mutual matching
+- Matches dashboard
+- Real-time private messaging
+- Profile and bucket-list editing
+- Responsive dark-themed interface
+- Secure database access using Row Level Security
 
-You can view a fully working demo at [demo-nextjs-with-supabase.vercel.app](https://demo-nextjs-with-supabase.vercel.app/).
+## Screenshots
 
-## Deploy to Vercel
+### Landing Page
 
-Vercel deployment will guide you through creating a Supabase account and project.
+![Bucket Listers landing page](screenshots/landing-page.png)
 
-After installation of the Supabase integration, all relevant environment variables will be assigned to the project so the deployment is fully functioning.
+### User Profile
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&project-name=nextjs-with-supabase&repository-name=nextjs-with-supabase&demo-title=nextjs-with-supabase&demo-description=This+starter+configures+Supabase+Auth+to+use+cookies%2C+making+the+user%27s+session+available+throughout+the+entire+Next.js+app+-+Client+Components%2C+Server+Components%2C+Route+Handlers%2C+Server+Actions+and+Middleware.&demo-url=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2F&external-id=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&demo-image=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2Fopengraph-image.png)
+![Bucket Listers profile page](screenshots/profile-page.png)
 
-The above will also clone the Starter kit to your GitHub, you can clone that locally and develop locally.
+### Mutual Match
 
-If you wish to just develop locally and not deploy to Vercel, [follow the steps below](#clone-and-run-locally).
+![Bucket Listers match popup](screenshots/match-popup.png)
 
-## Clone and run locally
+### Real-Time Chat
 
-1. You'll first need a Supabase project which can be made [via the Supabase dashboard](https://database.new)
+![Bucket Listers chat page](screenshots/chat-page.png)
 
-2. Create a Next.js app using the Supabase Starter template npx command
+## How It Works
 
-   ```bash
-   npx create-next-app --example with-supabase with-supabase-app
-   ```
+1. A user creates an account and confirms their email.
+2. The user creates a profile and selects at least three bucket-list goals.
+3. The Explore page displays other users and highlights shared goals.
+4. The user can heart or pass on each profile.
+5. Two mutual hearts automatically create a match.
+6. Matched users can communicate through real-time chat.
+7. Users can update their profile, picture, and bucket list at any time.
 
-   ```bash
-   yarn create next-app --example with-supabase with-supabase-app
-   ```
+## Tech Stack
 
-   ```bash
-   pnpm create next-app --example with-supabase with-supabase-app
-   ```
+### Frontend
 
-3. Use `cd` to change into the app's directory
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
 
-   ```bash
-   cd with-supabase-app
-   ```
+### Backend
 
-4. Rename `.env.example` to `.env.local` and update the following:
+- Supabase Authentication
+- Supabase PostgreSQL
+- Supabase Storage
+- Supabase Realtime
+- PostgreSQL functions and triggers
+- Row Level Security policies
 
-  ```env
-  NEXT_PUBLIC_SUPABASE_URL=[INSERT SUPABASE PROJECT URL]
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=[INSERT SUPABASE PROJECT API PUBLISHABLE OR ANON KEY]
-  ```
-  > [!NOTE]
-  > This example uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, which refers to Supabase's new **publishable** key format.
-  > Both legacy **anon** keys and new **publishable** keys can be used with this variable name during the transition period. Supabase's dashboard may show `NEXT_PUBLIC_SUPABASE_ANON_KEY`; its value can be used in this example.
-  > See the [full announcement](https://github.com/orgs/supabase/discussions/29260) for more information.
+### Development and Deployment
 
-  Both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` can be found in [your Supabase project's API settings](https://supabase.com/dashboard/project/_?showConnect=true)
+- Git
+- GitHub
+- Visual Studio Code
+- Vercel
 
-5. You can now run the Next.js local development server:
+## Database Structure
 
-   ```bash
-   npm run dev
-   ```
+The application uses the following main database tables:
 
-   The starter kit should now be running on [localhost:3000](http://localhost:3000/).
+- `profiles` — stores usernames, cities, bios, and profile pictures
+- `bucket_items` — stores available bucket-list experiences
+- `user_bucket_items` — connects users to their selected goals
+- `swipes` — stores hearts and passes
+- `matches` — stores mutual matches
+- `messages` — stores messages between matched users
 
-6. This template comes with the default shadcn/ui style initialized. If you instead want other ui.shadcn styles, delete `components.json` and [re-install shadcn/ui](https://ui.shadcn.com/docs/installation/next)
+A PostgreSQL trigger automatically creates a match when two users heart each other.
 
-> Check out [the docs for Local Development](https://supabase.com/docs/guides/getting-started/local-development) to also run Supabase locally.
+## Security
 
-## Feedback and issues
+Bucket Listers uses Supabase Row Level Security policies to protect user data.
 
-Please file feedback and issues over on the [Supabase GitHub org](https://github.com/supabase/supabase/issues/new/choose).
+Users can:
 
-## More Supabase examples
+- Edit only their own profile
+- Manage only their own bucket-list selections
+- Create and view only their own swipes
+- View only matches they participate in
+- Read and send messages only within their own matches
+- Upload and manage only their own profile pictures
 
-- [Next.js Subscription Payments Starter](https://github.com/vercel/nextjs-subscription-payments)
-- [Cookie-based Auth and the Next.js 13 App Router (free course)](https://youtube.com/playlist?list=PL5S4mPUpp4OtMhpnp93EFSo42iQ40XjbF)
-- [Supabase Auth and the Next.js App Router](https://github.com/supabase/supabase/tree/master/examples/auth/nextjs)
+## Running the Project Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ka55andr4/bucket-listers.git
+cd bucket-listers
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Create the environment file
+
+Create a file named `.env.local` in the main project folder:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+```
+
+### 4. Configure Supabase
+
+Run the SQL files located in the `supabase` folder through the Supabase SQL Editor.
+
+### 5. Start the development server
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+## Project Motivation
+
+Bucket Listers was created to explore how shared goals can help people form meaningful connections. Instead of matching users only through photos or short biographies, the application highlights activities and experiences they genuinely want to complete.
+
+This project demonstrates full-stack development, authentication, relational database design, access-control policies, file storage, real-time communication, responsive design, version control, and cloud deployment.
+
+## Future Improvements
+
+- Distance-based profile discovery
+- Search and category filters
+- Unread-message indicators
+- Completed-goal tracking
+- Custom bucket-list submissions
+- Match removal and user blocking
+- Push notifications
+- Additional profile photos
+
+## Author
+
+**Kassandra Acosta**
+
+[GitHub Profile](https://github.com/ka55andr4)
