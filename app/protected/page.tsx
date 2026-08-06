@@ -1,5 +1,7 @@
-import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
 import { redirect } from "next/navigation";
+
+import { createClient } from "@/lib/supabase/server";
 
 export const instant = false;
 
@@ -15,12 +17,11 @@ export default async function ProtectedPage() {
     redirect("/auth/login");
   }
 
-  const { data: profile, error: profileError } =
-    await supabase
-      .from("profiles")
-      .select("username, city, bio, avatar_url")
-      .eq("id", user.id)
-      .maybeSingle();
+  const { data: profile, error: profileError } = await supabase
+    .from("profiles")
+    .select("username, city, bio, avatar_url")
+    .eq("id", user.id)
+    .maybeSingle();
 
   if (profileError) {
     throw new Error(profileError.message);
@@ -54,9 +55,7 @@ export default async function ProtectedPage() {
           />
 
           <div>
-            <h1 className="text-4xl font-black">
-              @{profile.username}
-            </h1>
+            <h1 className="text-4xl font-black">@{profile.username}</h1>
 
             <p className="mt-2 font-semibold text-[#3b82f6]">
               {profile.city}
@@ -74,13 +73,29 @@ export default async function ProtectedPage() {
 
         <div className="mt-10 rounded-2xl border border-[#a855f7]/30 bg-[#a855f7]/10 p-5">
           <h2 className="font-black">
-            Your profile is ready.
+            Ready to start checking things off?
           </h2>
 
           <p className="mt-2 text-sm text-white/55">
-            The Explore page will be built next so you can view
-            other profiles and send hearts or passes.
+            Explore people who share your goals or continue a conversation with
+            one of your matches.
           </p>
+
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href="/protected/explore"
+              className="rounded-full bg-gradient-to-r from-[#8b5cf6] to-[#2563eb] px-5 py-3 text-sm font-black transition hover:scale-105"
+            >
+              Explore profiles
+            </Link>
+
+            <Link
+              href="/protected/matches"
+              className="rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-black transition hover:bg-white/10"
+            >
+              View matches
+            </Link>
+          </div>
         </div>
       </div>
     </section>
